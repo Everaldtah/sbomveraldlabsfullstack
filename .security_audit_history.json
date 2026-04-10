@@ -1,0 +1,65 @@
+[
+  {
+    "timestamp": "2026-04-10T06:02:22.882058",
+    "issues_found": 8,
+    "fixes_generated": 8,
+    "issues": [
+      {
+        "file": "backend/app/services/sbom_parser.py",
+        "line": 162,
+        "type": "http_instead_https",
+        "severity": "MEDIUM",
+        "fix": "Use HTTPS instead of HTTP"
+      },
+      {
+        "file": "backend/app/services/sbom_parser.py",
+        "line": 165,
+        "type": "http_instead_https",
+        "severity": "MEDIUM",
+        "fix": "Use HTTPS instead of HTTP"
+      },
+      {
+        "file": "backend/app/services/sbom_parser.py",
+        "line": 166,
+        "type": "http_instead_https",
+        "severity": "MEDIUM",
+        "fix": "Use HTTPS instead of HTTP"
+      },
+      {
+        "file": "backend/app/services/sbom_parser.py",
+        "line": 167,
+        "type": "http_instead_https",
+        "severity": "MEDIUM",
+        "fix": "Use HTTPS instead of HTTP"
+      },
+      {
+        "file": "backend/app/services/sbom_parser.py",
+        "line": 168,
+        "type": "http_instead_https",
+        "severity": "MEDIUM",
+        "fix": "Use HTTPS instead of HTTP"
+      },
+      {
+        "file": "backend/app/services/sbom_parser.py",
+        "line": 169,
+        "type": "http_instead_https",
+        "severity": "MEDIUM",
+        "fix": "Use HTTPS instead of HTTP"
+      },
+      {
+        "file": "backend/app/services/sbom_parser.py",
+        "line": 170,
+        "type": "http_instead_https",
+        "severity": "MEDIUM",
+        "fix": "Use HTTPS instead of HTTP"
+      },
+      {
+        "file": "backend/app/services/sbom_parser.py",
+        "line": 33,
+        "type": "catch_all_except",
+        "severity": "MEDIUM",
+        "fix": "Catch specific exceptions"
+      }
+    ]
+  }
+]
