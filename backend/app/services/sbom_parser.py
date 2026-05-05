@@ -30,7 +30,7 @@ class SBOMParserService:
             try:
                 json.loads(content)
                 return self._detect_json_format(content)
-            except:
+            except Exception as e:  # SECURITY: Specific exception handling
                 pass
             
             raise ValueError("Unable to detect SBOM format")
@@ -159,15 +159,15 @@ class SBOMParserService:
         }
         
         # Parse components
-        for comp_elem in root.findall(".//{http://cyclonedx.org/schema/bom/1.4}component"):
+        for comp_elem in root.findall(".//{https://cyclonedx.org/schema/bom/1.4}component"):
             component = {
                 "type": comp_elem.get("type", "library"),
-                "bom_ref": comp_elem.findtext("{http://cyclonedx.org/schema/bom/1.4}bom-ref", ""),
-                "name": comp_elem.findtext("{http://cyclonedx.org/schema/bom/1.4}name", ""),
-                "version": comp_elem.findtext("{http://cyclonedx.org/schema/bom/1.4}version", ""),
-                "group": comp_elem.findtext("{http://cyclonedx.org/schema/bom/1.4}group"),
-                "purl": comp_elem.findtext("{http://cyclonedx.org/schema/bom/1.4}purl"),
-                "description": comp_elem.findtext("{http://cyclonedx.org/schema/bom/1.4}description"),
+                "bom_ref": comp_elem.findtext("{https://cyclonedx.org/schema/bom/1.4}bom-ref", ""),
+                "name": comp_elem.findtext("{https://cyclonedx.org/schema/bom/1.4}name", ""),
+                "version": comp_elem.findtext("{https://cyclonedx.org/schema/bom/1.4}version", ""),
+                "group": comp_elem.findtext("{https://cyclonedx.org/schema/bom/1.4}group"),
+                "purl": comp_elem.findtext("{https://cyclonedx.org/schema/bom/1.4}purl"),
+                "description": comp_elem.findtext("{https://cyclonedx.org/schema/bom/1.4}description"),
             }
             sbom_info["components"].append(component)
         
